@@ -222,4 +222,13 @@ function fw2(){const s=$("fs").value,r=$("fr").value,a=$("fa").value;
 ["fn","fm","fp","fs","fw","fr","fa","fu","fx","fd","ft"].forEach(i=>{$(i).oninput=fw2;$(i).onchange=fw2});
 $("fd").min=new Date().toISOString().slice(0,10);fw2();
 $("togar").onclick=e=>{e.preventDefault();$("t1").click()};
+
+/* ===== ESTADISTICAS: pega aqui tu ID de Google Analytics, ej. G-ABC123XYZ ===== */
+const GA_ID="G-3GKWXQYSMM";
+if(GA_ID){const s=document.createElement("script");s.async=1;s.src="https://www.googletagmanager.com/gtag/js?id="+GA_ID;document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag("js",new Date());gtag("config",GA_ID)}
+function ev(n){try{if(window.gtag)gtag("event",n)}catch(e){}}
+[["t0","pestana_cotizar"],["t1","pestana_garantia"],["t2","pestana_preguntas"]].forEach(([i,n])=>$(i).addEventListener("click",()=>ev(n)));
+$("mode").addEventListener("click",e=>{const b=e.target.closest("button");if(b)ev(b.dataset.m=="m"?"elige_mantenimiento":"elige_falla")});
+[["wa","whatsapp_mantenimiento"],["fwa","whatsapp_falla"],["gw","whatsapp_garantia"]].forEach(([i,n])=>$(i).addEventListener("click",()=>ev(n)));
+document.querySelector("#p2 .btn").addEventListener("click",()=>ev("whatsapp_preguntas"));
 </script></body></html>
